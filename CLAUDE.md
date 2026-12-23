@@ -19,7 +19,7 @@ The paper's code and data live in these sibling folders under `~/claude_projects
 | Folder | Role |
 |---|---|
 | `nmd_lung_longread_reproduction` | **The cited analysis code.** Public, Zenodo 10.5281/zenodo.21897099. It is *generated* from `nmd_lung_longread_2026`; its `PUBLISHED_FROM` file names the source commit. Don't edit it directly. |
-| `nmd_lung_longread_2026` | Private source of the reproduction package (sections 1–5). Make code changes for the paper here. |
+| `nmd_lung_longread_2026` | Private source of the reproduction package (sections 1–5). Make code changes for the paper here. **Also the live verification record** — `docs/issues.tsv`, `docs/claim_status.tsv`, `NUMBERS_TO_CHANGE.md`, `docs/decisions.tsv` — and the integration point for Yul's work, which arrives on its `origin/yul_revision` branch. |
 | `nmd_deposit_2026` | Build scripts and checksums for the Zenodo source-data record 10.5281/zenodo.21544336, which also holds the `nmd_1.3.sif` container. |
 | `ncbi_submissions` | GEO GSE329233 submission tooling. |
 | `nmd_lung_atlas_site` | The browser at nmd-lungcells.castaldilab.org. |
@@ -121,6 +121,14 @@ nmd  = gene[gene["nmd_responsive"] == True]
 
 ## Reminders that bite
 
+- **`paper/VERIFICATION_ISSUES.md` is SUPERSEDED (2026-12-23).** The live verification record lives in
+  `nmd_lung_longread_2026` (see the table above). The July F-items were never migrated — they were
+  re-derived there under claim ids — so reading that file as current misleads in **both** directions:
+  it rates F-11 as blocking (retracted upstream) and F-1 as minor (upstream, that sentence does not
+  reproduce and its population does not exist in the producer). The file carries a full mapping table.
+- **The `yul` remote on this repo is stale — do not reconcile against it.** Yul's work reaches the paper
+  through `nmd_lung_longread_2026`'s `origin/yul_revision`. This remote's tip `964d21a` is not in that
+  repo at all. That mistake was made on 2026-12-23.
 - **Baseline expression = DMSO samples only.** Never use limma's `AveExpr` or any pooled CPM as a baseline.
 - **SQANTI/TD2 CDS calls are biased against PTC-containing ORFs.** For main-ORF PTC substrates, use reference-projected ORFs from the `NMD_orf_model_v5_4ct` repo. Exception: uORF-mediated NMD (e.g., ATF4) is fine with SQANTI CDS.
 - **Every `git push` goes to BOTH Channing GitLab and PUBLIC GitHub.** No staging gate. Review before committing anything sensitive. (See ONBOARDING.md §4.)
