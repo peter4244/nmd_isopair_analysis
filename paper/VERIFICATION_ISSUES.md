@@ -2,6 +2,10 @@
 
 > # ⛔ SUPERSEDED 2026-12-23 — do not use this file to decide anything
 >
+> **Corrected later on 2026-12-23:** `nmd_lung_longread_2026` holds the record for the *submitted* manuscript only.
+> The *revised* manuscript is checked in the private revision repo `nmd_revision_2026` (claims registry and step-5
+> rebuild). Where this banner says "live", read "submitted-manuscript".
+>
 > **The live verification record is in `nmd_lung_longread_2026`, not here.** This file is the
 > July 2026 pre-submission pass. It was never migrated; its issues were independently
 > re-derived there under claim ids, so the F-numbers below do not exist in the live system.

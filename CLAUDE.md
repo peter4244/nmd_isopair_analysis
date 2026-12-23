@@ -19,7 +19,7 @@ The paper's code and data live in these sibling folders under `~/claude_projects
 | Folder | Role |
 |---|---|
 | `nmd_lung_longread_reproduction` | **The cited analysis code.** Public, Zenodo 10.5281/zenodo.21897099. It is *generated* from `nmd_lung_longread_2026`; its `PUBLISHED_FROM` file names the source commit. Don't edit it directly. |
-| `nmd_lung_longread_2026` | Private source of the reproduction package (sections 1–5). Make code changes for the paper here. **Also the live verification record** — `docs/issues.tsv`, `docs/claim_status.tsv`, `NUMBERS_TO_CHANGE.md`, `docs/decisions.tsv` — and the integration point for Yul's work, which arrives on its `origin/yul_revision` branch. |
+| `nmd_lung_longread_2026` | Private source of the reproduction package (sections 1–5). Make code changes for the paper here. **Also the verification record for the submitted manuscript** (the revision's is in `nmd_revision_2026`; see Reminders) — `docs/issues.tsv`, `docs/claim_status.tsv`, `NUMBERS_TO_CHANGE.md`, `docs/decisions.tsv` — and the integration point for Yul's work, which arrives on its `origin/yul_revision` branch. |
 | `nmd_deposit_2026` | Build scripts and checksums for the Zenodo source-data record 10.5281/zenodo.21544336, which also holds the `nmd_1.3.sif` container. |
 | `ncbi_submissions` | GEO GSE329233 submission tooling. |
 | `nmd_lung_atlas_site` | The browser at nmd-lungcells.castaldilab.org. |
@@ -121,7 +121,14 @@ nmd  = gene[gene["nmd_responsive"] == True]
 
 ## Reminders that bite
 
-- **`paper/VERIFICATION_ISSUES.md` is SUPERSEDED (2026-12-23).** The live verification record lives in
+- **There are two verification records, one per manuscript version. Check which one you need before reading either.**
+  The *submitted* manuscript (2026-08-19 snapshot) is checked in `nmd_lung_longread_2026` (`docs/issues.tsv` and the
+  files named in the table above). The *revised* manuscript (the Genome Biology revision, live in Google Docs since
+  2026-11-18) is checked in a separate private revision repo, `nmd_revision_2026`: its claims registry and its
+  step-5 rebuild results. Sentences, numbers and claim ids differ between the two, so an open issue in the
+  August ledger may be about a sentence that no longer exists. On 2026-12-23 a list of "open items" was drafted
+  from the August ledger and was mostly obsolete against the revision.
+- **`paper/VERIFICATION_ISSUES.md` is SUPERSEDED (2026-12-23).** For the submitted manuscript its successor is
   `nmd_lung_longread_2026` (see the table above). The July F-items were never migrated — they were
   re-derived there under claim ids — so reading that file as current misleads in **both** directions:
   it rates F-11 as blocking (retracted upstream) and F-1 as minor (upstream, that sentence does not
